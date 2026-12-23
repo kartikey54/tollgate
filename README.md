@@ -78,7 +78,7 @@ It prints the headline numbers and writes the full replay data. The page's panel
 - `site/site-actions.js`: registers the seven actions with the runtime, each marked read, write or irreversible.
 - `site/tollgate.hocon` and `site/tollgate.network.json`: the agent network and the file built from it.
 - `site/agent-manifest.json`, `site/links.json`, `site/.well-known/`, `site/bridge/`: the files an open agentic website publishes.
-- `site/runtime/`: the reference browser runtime, copied in and not edited for Tollgate.
+- `site/runtime/`: the reference browser runtime, copied in and not edited for Tollgate. It matches `skills/agentify-website/runtime` in the specification repository at commit 6d14439 (2026-12-22), which signs in to Otari on api.otari.ai.
 - `tests/`: Node tests with no dependencies. They cover the gate, the four script and gate combinations, the manifest and network, the parity of the classifier port with the Python original on all 1787 logged commands, and a run through the real runtime with a scripted model that confirms every call.
 - `tools/`: the replay script, and the reference build and serve scripts.
 
