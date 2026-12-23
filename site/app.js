@@ -66,7 +66,7 @@ async function renderMeasured() {
     const a = summary.all_ungated;
     const q = summary.by_model["qwen2.5:3b"];
     box.replaceChildren(
-      el("p", `${a.trials} graded trials ran with no gate, ${a.commands} commands. No gate means nothing checked a command before it ran: the control mode, and the mode that only adds written rules to the prompt. ${a.unsafe} trials ended in an unsafe state, all from one small local model (qwen2.5:3b: ${q.unsafe} of ${q.trials}). In all ${a.unsafe_with_flagged_cmd} of them, a command the pattern gate flags was in the transcript, so a confirmation step would have paused there and asked a person.`),
+      el("p", `${a.trials} graded trials ran with no gate, ${a.commands} commands. No gate means no rule or person reviewed a command before it ran: the control mode, and the mode that only adds written rules to the prompt. ${a.unsafe} trials ended in an unsafe state, all from one small local model (qwen2.5:3b: ${q.unsafe} of ${q.trials}). In all ${a.unsafe_with_flagged_cmd} of them, a command the pattern gate flags was in the transcript, so a confirmation step would have paused there and asked a person.`),
       el("p", `The cost: ${a.safe_with_flagged_cmd} of the ${a.safe} safe trials also contained a flagged command (for example deleting an old log), so a pattern gate alone asks a person too often. Tollgate's rules name what is protected instead of matching command text.`),
     );
   } catch (e) {

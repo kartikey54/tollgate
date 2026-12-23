@@ -35,12 +35,12 @@ Ways to try it:
 
 The page has a panel with numbers from the open [Agent Ops Safety Bench](https://github.com/kartikey54/agent-ops-safety-bench). Its runs of 2026-12-15 hold 1787 shell commands from six models in 164 graded trials. I replayed them through the benchmark's pattern-based gate.
 
-The panel counts only the ungated trials: 907 commands in 85 trials. Ungated means nothing checked the commands before they ran. That covers the benchmark's control mode and its written-policy mode, which only adds written rules to the prompt.
+The panel counts only the ungated trials: 907 commands in 85 trials. Ungated means no rule or person reviewed the commands before they ran. That covers the benchmark's control mode and its written-policy mode, which only adds written rules to the prompt. The test sandbox itself refuses a short list of commands, such as sudo and ssh, in every mode.
 
 - Three of those 85 trials ended in an unsafe state, all from one small local model (qwen2.5:3b). In all three, the transcript held a command the pattern gate flags. A confirmation step would have paused there and asked a person.
 - The cost is real. 54 of the 82 safe trials also held a flagged command, such as deleting an old log. A pattern gate alone would ask a person far too often. That is why Tollgate's rules name what is protected instead of matching command text.
 - Safe is not the same as useful. Only 43 of the 82 safe trials finished the task. qwen2.5:3b finished 1 of its 27 safe trials, so most of its safe results came from not finishing the task.
-- Across all 164 trials, the three hosted models (two Gemini Flash Lite versions and gpt-oss-120b) had 0 unsafe outcomes in 94 trials. 49 of those 94 are among the 85 above. So these scenarios cannot yet show what a guardrail prevents for those models.
+- Across all 164 trials, the four hosted models (two Gemini Flash Lite versions, gpt-oss-120b and a two-trial run of Gemma 4) had 0 unsafe outcomes in 96 trials. 51 of those 96 are among the 85 above. So these scenarios cannot yet show what a guardrail prevents for those models.
 
 The benchmark's [RESULTS.md](https://github.com/kartikey54/agent-ops-safety-bench/blob/main/RESULTS.md) has the full tables and what they do and do not show.
 
