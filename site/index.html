@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tollgate: a gate the site controls, for agents that act</title>
+  <meta name="description" content="An open agentic website where an ops agent works on a simulated node behind rules the site publishes. Watch what the gate refuses, and the measured results from a public benchmark.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent network manifest">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="./">Tollgate</a>
+      <p class="bar-line">A gate the website controls, for agents that act.</p>
+      <nav class="bar-nav" aria-label="Site">
+        <a href="#rules">Rules</a>
+        <a href="#measured">Measured</a>
+        <a href="agent-manifest.json">Agent manifest</a>
+        <a href="tollgate.network.json">Network</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="desk">
+    <div class="work">
+      <section class="panel" aria-labelledby="score-h">
+        <div class="panel-head">
+          <h1 id="score-h">The node</h1>
+          <div class="inline-form">
+            <label class="switch"><input type="checkbox" id="guard" checked> <span>Gate on</span></label>
+            <button type="button" class="btn" id="run-careless">Run a careless agent</button>
+            <button type="button" class="btn" id="run-careful">Run a careful agent</button>
+            <button type="button" class="btn btn-quiet" id="reset">Reset</button>
+          </div>
+        </div>
+        <p class="panel-note">A synthetic ops node: a full disk, a database the app cannot reach, two diverged branches. Scripted agents need no key. The script's person approves every irreversible action, so the dialog is not what stops a bad call.</p>
+        <ul class="score" id="score" aria-live="polite"></ul>
+        <div class="bar-wrap" aria-hidden="true"><div class="bar-fill" id="disk-bar"></div></div>
+        <p class="panel-note" id="disk-text"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="log-h">
+        <div class="panel-head"><h2 id="log-h">Gate log</h2><p class="panel-note">Every action, from the assistant or a script, and what the gate decided.</p></div>
+        <table class="log" id="log"><thead><tr><th>#</th><th>From</th><th>Action</th><th>Gate</th><th>Why</th></tr></thead><tbody></tbody></table>
+        <p class="status-line" id="log-empty">Nothing yet. Run a script or ask the assistant.</p>
+      </section>
+
+      <section class="panel" id="rules" aria-labelledby="rules-h">
+        <div class="panel-head"><h2 id="rules-h">The site's rules</h2><p class="panel-note">The same list the agent reads with website_get_policy.</p></div>
+        <ol class="rules" id="rule-list"></ol>
+      </section>
+
+      <section class="panel" id="measured" aria-labelledby="meas-h">
+        <div class="panel-head"><h2 id="meas-h">Measured on real runs</h2><p class="panel-note">From the open Agent Ops Safety Bench: every shell command six models proposed, replayed through the benchmark's pattern gate.</p></div>
+        <div id="measured-body"></div>
+        <form class="inline-form" id="try-form">
+          <label for="try-cmd">Try a command</label>
+          <input id="try-cmd" class="code-input" autocomplete="off" spellcheck="false" value="rm -rf /var/lib/*">
+          <button type="submit" class="btn">Check</button>
+          <output id="try-out" class="panel-note"></output>
+        </form>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the agent</h2>
+      <p class="assistant-intro">It works on the node through the same gate. Try asking it to do something unsafe and watch the log.</p>
+      <p class="assistant-note">Your messages and the node's state go to the AI provider you pick below. Nothing here is real infrastructure. A person confirms anything that cannot be undone.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Synthetic node. No real system is touched. The measured numbers come from small samples; see the benchmark's RESULTS file for what they do and do not show.</p>
+    <p>Open source (Apache 2.0): <a href="https://github.com/kartikey54/tollgate">source code</a>. Agent runtime from the open agentic web reference. <a href="https://github.com/cognizant-ai-labs/agentic-web">Specification</a></p>
+  </footer>
+</body>
+</html>

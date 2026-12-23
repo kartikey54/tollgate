@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tollgate",
+      "front_man": "tollgate_ops",
+      "aliases": [
+        "tollgate",
+        "tollgate_ops"
+      ],
+      "url": "tollgate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

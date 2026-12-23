@@ -1,0 +1,18 @@
+# Cloudflare Pages headers. They mirror what tools/agentify-website/scripts/serve_site.mjs sends.
+# Other agent sites may read the public agent files. The sandbox worker gets a strict policy.
+# Nothing here blocks framing, so other sites can load bridge/action-bridge.html.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/tollgate.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

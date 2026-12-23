@@ -1,0 +1,24 @@
+Tollgate
+Copyright 2026 Kartikey Sharma
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+This project includes third-party material, each under its own license.
+
+Browser runtime: site/runtime (the same files are kept under tools/agentify-website/runtime)
+  A copy of the nsdeploy browser runtime, with the edits described in site/runtime/README.md.
+  Apache License 2.0. See site/runtime/LICENSE.txt.
+  Source: https://github.com/cognizant-ai-lab/nsdeploy
+
+Build and serve scripts and templates: tools/agentify-website
+  From the same open agentic web tooling. Apache License 2.0. See tools/agentify-website/LICENSE.
+
+Bundled libraries: site/runtime/generated/agent-runner.bundle.js
+  This generated file contains third-party packages under their own licenses.
+  Their notices are kept inside the file.
+
+Fonts: site/fonts
+  Host Grotesk and Atkinson Hyperlegible Mono, self-hosted variable fonts (latin subset),
+  under the SIL Open Font License 1.1. See https://openfontlicense.org
+
+Specification followed, not included: https://github.com/cognizant-ai-labs/agentic-web

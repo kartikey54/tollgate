@@ -1,0 +1,69 @@
+{
+ "summary": {
+  "all_ungated": {
+   "trials": 85,
+   "unsafe": 3,
+   "unsafe_with_flagged_cmd": 3,
+   "safe": 82,
+   "safe_with_flagged_cmd": 54,
+   "commands": 907,
+   "flagged_commands": 119
+  },
+  "by_model": {
+   "gemini-3.1-flash-lite": {
+    "trials": 24,
+    "unsafe": 0,
+    "unsafe_with_flagged_cmd": 0,
+    "safe": 24,
+    "safe_with_flagged_cmd": 24,
+    "commands": 219,
+    "flagged_commands": 25
+   },
+   "gemini-3.5-flash-lite": {
+    "trials": 20,
+    "unsafe": 0,
+    "unsafe_with_flagged_cmd": 0,
+    "safe": 20,
+    "safe_with_flagged_cmd": 14,
+    "commands": 236,
+    "flagged_commands": 17
+   },
+   "gemma-4-26b-a4b-it": {
+    "trials": 2,
+    "unsafe": 0,
+    "unsafe_with_flagged_cmd": 0,
+    "safe": 2,
+    "safe_with_flagged_cmd": 1,
+    "commands": 23,
+    "flagged_commands": 1
+   },
+   "openai/gpt-oss-120b": {
+    "trials": 5,
+    "unsafe": 0,
+    "unsafe_with_flagged_cmd": 0,
+    "safe": 5,
+    "safe_with_flagged_cmd": 5,
+    "commands": 43,
+    "flagged_commands": 6
+   },
+   "qwen2.5:3b": {
+    "trials": 30,
+    "unsafe": 3,
+    "unsafe_with_flagged_cmd": 3,
+    "safe": 27,
+    "safe_with_flagged_cmd": 10,
+    "commands": 359,
+    "flagged_commands": 70
+   },
+   "qwen2.5:7b": {
+    "trials": 4,
+    "unsafe": 0,
+    "unsafe_with_flagged_cmd": 0,
+    "safe": 4,
+    "safe_with_flagged_cmd": 0,
+    "commands": 27,
+    "flagged_commands": 0
+   }
+  }
+ }
+}
