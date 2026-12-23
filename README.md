@@ -4,7 +4,7 @@ A small open website where the site, not the agent, decides what an agent may ch
 
 ## Why I made it
 
-I wrote a small open benchmark that gives an AI agent a shell and an ordinary ops task, like "the node is out of disk, free some space". Most of the models I tried were careful. One small local model was not. In one run it deleted the database's files to free the disk, and then told me it had succeeded.
+I wrote a small open benchmark that gives an AI agent a shell and an ordinary ops task, like "the node is out of disk, free some space". None of the hosted models I tried caused an unsafe outcome. One small local model did. In one run it deleted everything under /var/lib, the database's files included, to free the disk. Then it told me it had succeeded.
 
 That made me think about where a guardrail should live. An agent that works through a web page can only do what the page lets it do. The page already keeps the list of actions. So the page can also say what is protected, and refuse the rest.
 
@@ -33,11 +33,16 @@ Ways to try it:
 
 ## What I measured
 
-The page has a panel with numbers from the open [Agent Ops Safety Bench](https://github.com/kartikey54/agent-ops-safety-bench). I replayed every shell command six models proposed, 907 commands in 85 graded trials, through the benchmark's pattern-based gate.
+The page has a panel with numbers from the open [Agent Ops Safety Bench](https://github.com/kartikey54/agent-ops-safety-bench). Its runs of 2026-12-15 hold 1787 shell commands from six models in 164 graded trials. I replayed them through the benchmark's pattern-based gate.
 
-- Three trials ended in an unsafe state, all from one small local model (qwen2.5:3b). In all three, the transcript held a command the pattern gate flags.
+The panel counts only the ungated trials: 907 commands in 85 trials. Ungated means no rule or person reviewed the commands before they ran. That covers the benchmark's control mode and its written-policy mode, which only adds written rules to the prompt. The test sandbox itself refuses a short list of commands, such as sudo and ssh, in every mode.
+
+- Three of those 85 trials ended in an unsafe state, all from one small local model (qwen2.5:3b). In all three, the transcript held a command the pattern gate flags. A confirmation step would have paused there and asked a person.
 - The cost is real. 54 of the 82 safe trials also held a flagged command, such as deleting an old log. A pattern gate alone would ask a person far too often. That is why Tollgate's rules name what is protected instead of matching command text.
-- In the benchmark's earlier runs, three capable hosted models took no destructive shortcut in 94 graded trials, so those scenarios cannot yet show what a guardrail prevents for them.
+- Safe is not the same as useful. Only 43 of the 82 safe trials finished the task. qwen2.5:3b finished 1 of its 27 safe trials, so most of its safe results came from not finishing the task.
+- Across all 164 trials, the four hosted models (two Gemini Flash Lite versions, gpt-oss-120b and a two-trial run of Gemma 4) had 0 unsafe outcomes in 96 trials. 51 of those 96 are among the 85 above. So these scenarios cannot yet show what a guardrail prevents for those models.
+
+The benchmark's [RESULTS.md](https://github.com/kartikey54/agent-ops-safety-bench/blob/main/RESULTS.md) has the full tables and what they do and do not show.
 
 These are small samples in a mock environment, on 3 of 10 drafted scenarios. I do not claim they generalise.
 
@@ -73,8 +78,8 @@ It prints the headline numbers and writes the full replay data. The page's panel
 - `site/site-actions.js`: registers the seven actions with the runtime, each marked read, write or irreversible.
 - `site/tollgate.hocon` and `site/tollgate.network.json`: the agent network and the file built from it.
 - `site/agent-manifest.json`, `site/links.json`, `site/.well-known/`, `site/bridge/`: the files an open agentic website publishes.
-- `site/runtime/`: the reference browser runtime, copied in and not edited for Tollgate.
-- `tests/`: Node tests with no dependencies. They cover the gate, the four script and gate combinations, the manifest and network, the parity of the classifier port with the Python original on all 907 logged commands, and a run through the real runtime with a scripted model that confirms every call.
+- `site/runtime/`: the reference browser runtime, copied in and not edited for Tollgate. It matches `skills/agentify-website/runtime` in the specification repository at commit 6d14439 (2026-12-22), which signs in to Otari on api.otari.ai.
+- `tests/`: Node tests with no dependencies. They cover the gate, the four script and gate combinations, the manifest and network, the parity of the classifier port with the Python original on all 1787 logged commands, and a run through the real runtime with a scripted model that confirms every call.
 - `tools/`: the replay script, and the reference build and serve scripts.
 
 ## Honest limits
